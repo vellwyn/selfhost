@@ -1,0 +1,131 @@
+Copyright (c) 2026 Kevin Adam (adam@bykevin.work)
+Licensor: Kevin Adam (adam@bykevin.work)
+
+# Vellwyn Software License, Version 1.0
+
+Source code is not published. These terms govern the Vellwyn software—including
+the self-hosted server, Docker images, desktop applications, and mobile
+applications—as distributed by the Licensor ("the Software").
+
+## 1. Acceptance
+
+By downloading, installing, copying, or running the Software, you agree to
+these terms. If you are accepting on behalf of an organization, you represent
+that you have authority to bind that organization, and "you" refers to that
+organization.
+
+## 2. License Grant
+
+Subject to these terms, the Licensor grants you a non-exclusive, worldwide,
+non-transferable, non-sublicensable license to download, install, and run the
+Software as distributed by the Licensor, and to make copies solely for your own
+internal backup, archival, or private internal mirroring needed to run the
+Software.
+
+## 3. Permitted Use and the 10-Member Commercial Limit
+
+- **Personal and Non-Commercial Use:** Free of charge, with no member limit.
+  This includes personal use, family use, and internal use by registered
+  non-profit organizations, charities, and educational institutions.
+- **Commercial Use (up to 10 members):** Free of charge for your own internal
+  business purposes when total Member Accounts across all installations used by
+  or on behalf of Your Company do not exceed ten (10).
+- **Commercial Use (more than 10 members):** Requires a valid Business License
+  Key issued by the Licensor covering at least the total number of Member
+  Accounts used by or on behalf of Your Company.
+
+## 4. Restrictions
+
+You may not:
+1. Sell, rent, lease, sublicense, or redistribute the Software to third parties.
+2. Make the Software available to third parties as a hosted, managed, or SaaS
+   offering (whether paid or free), except by inviting collaborators to your
+   own permitted installation.
+3. Modify, adapt, translate, create derivative works of, decompile, disassemble,
+   or reverse engineer the Software, except to the extent expressly permitted by
+   mandatory applicable law.
+4. Alter, remove, or obscure any copyright, trademark, or licensing notices, or
+   circumvent license key verification.
+
+## 5. License Keys
+
+A "License Key" is a signed key issued by the Licensor that the Software can
+verify. A License Key grants only the rights stated in the key and in these
+terms:
+- A **Business License Key** authorizes Commercial Use up to the stated number
+  of Member Accounts until its expiration date.
+- A **Supporter License Key** acknowledges support for the project and does not
+  expand Commercial Use limits.
+
+If a Business License Key expires while your Commercial Use exceeds ten (10)
+Member Accounts, you must renew the key or reduce the Member Accounts used for
+Commercial Use to ten (10) or fewer within 30 days.
+
+## 6. Third-Party Open-Source Software
+
+The Software and its distributed container images include third-party
+open-source components (such as the Bun runtime, JavaScriptCore/WebKit, tinycc,
+base operating-system packages, and libraries listed in THIRD-PARTY-NOTICES.txt).
+Those components are licensed under their own open-source licenses. Nothing in
+these terms restricts any rights granted to you under those third-party licenses,
+which take precedence over these terms solely with respect to those components.
+
+## 7. Trademarks and Ownership
+
+All rights not expressly granted are reserved by the Licensor. The Licensor
+retains all ownership and intellectual property rights in the Software. Nothing
+in these terms grants any right to use the "Vellwyn" name, logo, or trademarks.
+
+## 8. Termination
+
+Your license terminates automatically if you violate these terms. If the
+Licensor sends you written notice of a violation and you cure it within 30 days,
+your license is reinstated retroactively. A subsequent violation after
+reinstatement terminates your license permanently. Upon termination, you must
+stop using the Software and delete your copies (your own user data remains
+yours).
+
+## 9. Disclaimer of Warranties
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE SOFTWARE IS PROVIDED
+"AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE, AND NON-INFRINGEMENT.
+
+## 10. Limitation of Liability
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE LICENSOR WILL NOT BE
+LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE
+DAMAGES, OR ANY LOSS OF DATA, PROFITS, OR REVENUE, ARISING OUT OF OR RELATED TO
+THE SOFTWARE OR THESE TERMS. THE LICENSOR'S TOTAL AGGREGATE LIABILITY FOR ALL
+CLAIMS ARISING OUT OF OR RELATED TO THE SOFTWARE WILL NOT EXCEED THE FEES YOU
+PAID TO THE LICENSOR FOR THE SOFTWARE IN THE TWELVE (12) MONTHS BEFORE THE
+EVENT GIVING RISE TO LIABILITY (WHICH IS ZERO FOR FREE USE).
+
+Nothing in these terms excludes or limits liability that cannot legally be
+excluded or limited under applicable law (including fraud, willful misconduct,
+or mandatory consumer rights).
+
+## 11. General
+
+- **Governing Law:** These terms are governed by the laws of the Republic of
+  Indonesia, without regard to conflict-of-law principles. If you are a
+  consumer, mandatory consumer protection laws of your country of residence
+  remain unaffected.
+- **Severability:** If any provision of these terms is held unenforceable, it
+  will be limited or eliminated to the minimum extent necessary, and the
+  remaining provisions will remain in full force.
+- **Updates:** Each version of the Software is governed by the license
+  distributed with that version. Future versions may be released under updated
+  terms.
+
+## 12. Definitions
+
+- **"Commercial Use"** means any use for or in connection with a for-profit
+  business, commercial enterprise, or revenue-generating activity.
+- **"Member Account"** means a user account on an installation of the Software
+  that a human individual can sign in to. Automated or bot accounts do not
+  count.
+- **"Your Company"** means any legal entity, sole proprietorship, or commercial
+  organization you act for, together with all entities controlling, controlled
+  by, or under common control with it.

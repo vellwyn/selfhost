@@ -1,0 +1,42 @@
+# Vellwyn: the app and its database. Quick start: see the README next to this file.
+name: vellwyn
+services:
+  vellwyn:
+    image: ghcr.io/vellwyn/vellwyn-selfhost:${VELLWYN_VERSION:-latest}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-vellwyn}:${POSTGRES_PASSWORD:-vellwyn}@db:5432/${POSTGRES_DB:-vellwyn}
+      AUTH_SECRET: ${AUTH_SECRET:?Set AUTH_SECRET in .env (openssl rand -base64 32)}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:3000}
+      SIGNUP: ${SIGNUP:-closed}
+      # Origins of the Vellwyn apps. Bare key: unset stays unset (the server's defaults), empty stays empty (no apps).
+      APP_ORIGINS:
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+      # Optional email (see "Email" in the README). Empty = no email.
+      SMTP_URL: ${SMTP_URL:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      # Optional Business license key (more than 10 members). Empty = none; a key pasted in Settings > License works too.
+      LICENSE_KEY: ${LICENSE_KEY:-}
+    volumes:
+      - ${VELLWYN_DATA:-./data}:/data
+    # Loopback by default: put a reverse proxy in front for HTTPS. Set VELLWYN_BIND=0.0.0.0 to expose it directly.
+    ports:
+      - "${VELLWYN_BIND:-127.0.0.1}:${VELLWYN_PORT:-3000}:3000"
+
+  db:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-vellwyn}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vellwyn}
+      POSTGRES_DB: ${POSTGRES_DB:-vellwyn}
+    volumes:
+      - ${VELLWYN_PG:-./pg}:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
