@@ -1,7 +1,7 @@
 Copyright (c) 2026 Kevin Adam (adam@bykevin.work)
 Licensor: Kevin Adam (adam@bykevin.work)
 
-# Vellwyn Software License, Version 1.0
+# Vellwyn Software License, Version 1.1
 
 Source code is not published. These terms govern the Vellwyn software—including
 the self-hosted server, Docker images, desktop applications, and mobile
@@ -22,17 +22,26 @@ Software as distributed by the Licensor, and to make copies solely for your own
 internal backup, archival, or private internal mirroring needed to run the
 Software.
 
-## 3. Permitted Use and the 10-Member Commercial Limit
+## 3. Permitted Use and Member Limits
 
-- **Personal and Non-Commercial Use:** Free of charge, with no member limit.
-  This includes personal use, family use, and internal use by registered
-  non-profit organizations, charities, and educational institutions.
-- **Commercial Use (up to 10 members):** Free of charge for your own internal
-  business purposes when total Member Accounts across all installations used by
-  or on behalf of Your Company do not exceed ten (10).
-- **Commercial Use (more than 10 members):** Requires a valid Business License
-  Key issued by the Licensor covering at least the total number of Member
-  Accounts used by or on behalf of Your Company.
+- **Up to 10 members:** Free of charge for Non-Commercial Use on any
+  installation with no more than ten (10) Member Accounts, and for Commercial
+  Use for your own internal business purposes when total Member Accounts across
+  all installations used by or on behalf of Your Company do not exceed ten (10).
+- **Non-Commercial Use (more than 10 members):** Free of charge, but creating
+  Member Accounts beyond ten (10) on an installation requires a valid, activated
+  Community License Key. Community License Keys are free and can be requested
+  from the Licensor at info@vellwyn.com.
+- **Commercial Use (more than 10 members):** Requires one or more valid Business
+  License Keys issued by the Licensor that together cover at least the total
+  number of Member Accounts used by or on behalf of Your Company across all
+  installations. Each key must be activated on one of those installations, and
+  each installation with more than ten (10) Member Accounts needs its own
+  activated Business License Key.
+
+Without a key that covers it, the Software does not allow creating new Member
+Accounts beyond ten (10) on an installation; existing Member Accounts keep
+working.
 
 ## 4. Restrictions
 
@@ -45,7 +54,10 @@ You may not:
    or reverse engineer the Software, except to the extent expressly permitted by
    mandatory applicable law.
 4. Alter, remove, or obscure any copyright, trademark, or licensing notices, or
-   circumvent license key verification.
+   circumvent license key verification, key activation, or the member limit
+   enforced by the Software.
+5. Share one Member Account among several individuals to stay within a member
+   limit.
 
 ## 5. License Keys
 
@@ -54,12 +66,36 @@ verify. A License Key grants only the rights stated in the key and in these
 terms:
 - A **Business License Key** authorizes Commercial Use up to the stated number
   of Member Accounts until its expiration date.
+- A **Community License Key** authorizes Non-Commercial Use with more than ten
+  (10) Member Accounts on the installation where it is activated, until its
+  expiration date. It does not authorize Commercial Use. The Licensor issues
+  Community License Keys free of charge, for a period it chooses, and may
+  decline a request.
 - A **Supporter License Key** acknowledges support for the project and does not
-  expand Commercial Use limits.
+  expand any member limit.
 
-If a Business License Key expires while your Commercial Use exceeds ten (10)
-Member Accounts, you must renew the key or reduce the Member Accounts used for
-Commercial Use to ten (10) or fewer within 30 days.
+**Activation:** A Business or Community License Key must be activated once on
+the installation that uses it, online or by exchanging codes with the Licensor
+at info@vellwyn.com. Activation sends the License Key, a random installation
+identifier, and the version of the Software to the Licensor; deactivation sends
+the activation token. Neither sends your content or your users' data. A key may
+be active on one installation at a time. You may deactivate it in the Software
+to move it to another installation, or ask the Licensor at info@vellwyn.com to
+reset it if the old installation is gone or cannot reach the Licensor.
+
+**Revocation:** The Licensor may revoke a License Key that was obtained by
+misrepresentation, for which payment is unpaid, reversed, or refunded, that is
+used outside the rights it grants, or that is shared beyond the installation it
+is activated on. A revoked key no longer authorizes anything.
+
+**Expiration:** When a Business or Community License Key expires, the Software
+stops allowing new Member Accounts beyond ten (10); existing Member Accounts
+keep working. If a Business License Key expires while your Commercial Use
+exceeds ten (10) Member Accounts, you must renew the key or reduce the Member
+Accounts used for Commercial Use to ten (10) or fewer within 30 days. After a
+Community License Key expires, the installation may keep its existing Member
+Accounts for Non-Commercial Use; a new Community License Key is needed only to
+create Member Accounts beyond ten (10) again.
 
 ## 6. Third-Party Open-Source Software
 
@@ -78,10 +114,11 @@ in these terms grants any right to use the "Vellwyn" name, logo, or trademarks.
 
 ## 8. Termination
 
-Your license terminates automatically if you violate these terms. If the
-Licensor sends you written notice of a violation and you cure it within 30 days,
-your license is reinstated retroactively. A subsequent violation after
-reinstatement terminates your license permanently. Upon termination, you must
+Your license terminates automatically if you violate these terms. If you cure
+a violation before the Licensor sends you written notice of it, or within 30
+days after the Licensor sends such notice, your license is reinstated
+retroactively. A further violation after you have been reinstated following
+written notice terminates your license permanently. Upon termination, you must
 stop using the Software and delete your copies (your own user data remains
 yours).
 
@@ -122,7 +159,17 @@ or mandatory consumer rights).
 ## 12. Definitions
 
 - **"Commercial Use"** means any use for or in connection with a for-profit
-  business, commercial enterprise, or revenue-generating activity.
+  business, commercial enterprise, or revenue-generating activity. Use by a
+  registered non-profit organization, charity, or public or non-profit
+  educational institution for its own purposes is not Commercial Use, even if it
+  charges fees.
+- **"Non-Commercial Use"** means any use that is not Commercial Use, including
+  personal use, family use, and internal use by registered non-profit
+  organizations, charities, and public or non-profit educational institutions.
+- **"Installation"** (or "installation") means one deployment of the
+  self-hosted server with its own database. Several server processes or
+  containers that share the same database count as one Installation. Desktop and
+  mobile applications are not Installations.
 - **"Member Account"** means a user account on an installation of the Software
   that a human individual can sign in to. Automated or bot accounts do not
   count.

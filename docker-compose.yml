@@ -18,7 +18,11 @@ services:
       # Optional email (see "Email" in the README). Empty = no email.
       SMTP_URL: ${SMTP_URL:-}
       SMTP_FROM: ${SMTP_FROM:-}
-      # Optional Business license key (more than 10 members). Empty = none; a key pasted in Settings > License works too.
+      # Optional Sign in with Google (set both or neither; redirect URI: <PUBLIC_URL>/api/v1/auth/callback/google).
+      # Empty = off.
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      # Optional Business or Community license key (more than 10 members). Empty = none; a key pasted in Settings > License works too.
       LICENSE_KEY: ${LICENSE_KEY:-}
     volumes:
       - ${VELLWYN_DATA:-./data}:/data

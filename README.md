@@ -27,7 +27,8 @@ Settings go in `.env` next to `docker-compose.yml` (Docker Compose reads it auto
 | `SIGNUP`                       | `closed`                | `open` lets anyone create an account; `closed` allows only the first one.                                                                                                       |
 | `TRUST_PROXY`                  | `false`                 | Set to `true` when one reverse proxy sits in front (see below).                                                                                                                 |
 | `SMTP_URL`, `SMTP_FROM`        | unset                   | Optional email: invites, password reset, verification. See [Email](#email-optional).                                                                                            |
-| `LICENSE_KEY`                  | unset                   | Optional Business license key (more than 10 members). Can also be pasted in Settings > License; this variable wins. An invalid key never stops the server.                      |
+| `GOOGLE_CLIENT_ID`, `_SECRET`  | unset                   | Optional Sign in with Google with your own OAuth client; set both or neither. See [Sign in with Google](#sign-in-with-google-optional).                                         |
+| `LICENSE_KEY`                  | unset                   | Optional Business or Community license key (more than 10 members). Can also be pasted in Settings > License; this variable wins. An invalid key never stops the server.         |
 | `POSTGRES_PASSWORD`            | `vellwyn`               | Password of the bundled database. The database is not published outside the compose network. Change it before the first start (letters and digits only).                        |
 | `VELLWYN_BIND`, `VELLWYN_PORT` | `127.0.0.1`, `3000`     | Where the app's port is published. Loopback by default, so only a reverse proxy on the same machine reaches it; use `0.0.0.0` to expose it directly.                            |
 
@@ -146,6 +147,40 @@ On a server with `SIGNUP=open` and email on, people must verify their email addr
 invite-only servers (`SIGNUP=closed`) verification is offered but never required, so a broken email setup cannot lock
 anyone out. The first account (the administrator) never needs it.
 
+## Sign in with Google (optional)
+
+People can sign in with "Continue with Google" on the web, desktop and Android apps once you register your own Google
+OAuth client. Without it, nothing changes: accounts use an email and password.
+
+1. In the [Google Cloud console](https://console.cloud.google.com/), create a project, then set up the **OAuth consent
+   screen** (Google Auth Platform): app name, support email, audience **External**, and publish it to
+   **In production** (only the `openid`, `email` and `profile` scopes are used, so Google doesn't review the app).
+2. Under **Clients**, create an **OAuth client ID** of type **Web application** with this authorized redirect URI
+   (your `PUBLIC_URL`, `https:` required for anything but `localhost`):
+
+   ```
+   https://notes.example.com/api/v1/auth/callback/google
+   ```
+
+3. Put the client's id and secret in `.env` (set both or neither; `docker-compose.yml` already passes them on) and
+   restart with `docker compose up -d`:
+
+   ```sh
+   GOOGLE_CLIENT_ID=1234567890-abc.apps.googleusercontent.com
+   GOOGLE_CLIENT_SECRET=GOCSPX-...
+   ```
+
+The server logs `google sign-in: on` at startup. Rules:
+
+- The first account (the administrator) must be made with an email and password; Google sign-in is refused until it
+  exists.
+- A new account through Google follows `SIGNUP` and the member limit like any other sign-up: on an invite-only server
+  (`SIGNUP=closed`) Google signs in existing members only.
+- An existing account is connected automatically when its email matches the Google account's and both are verified.
+  Otherwise members sign in with their password and choose **Settings > Account > Connect Google**, which also works
+  for a Google account with another email.
+- Vellwyn keeps only the Google account's ID and email address: no profile picture and no Google tokens.
+
 ## Forgot a password
 
 With email set up, "Forgot password?" on the sign-in page emails a reset link. Without it, or if email is
@@ -166,6 +201,43 @@ docker compose up -d
 
 Database migrations run when the server starts and are safe to run again. `docker compose logs -f vellwyn` shows what
 it is doing. Take a backup first (see Data and backups).
+
+## Members and license keys
+
+A server allows **10 member accounts** for free. Bot accounts don't count. When it reaches 10, nobody new can sign up
+or accept an invite until someone is removed, and Settings > License shows the limit to the admin. Existing accounts
+keep working.
+
+More members need a license key, pasted in Settings > License or set as `LICENSE_KEY`:
+
+- **Business key:** for companies and other commercial use, up to the number of members in the key. Prices are coming
+  soon.
+- **Community key:** free, for personal and non-commercial servers (families, clubs, schools, non-profits) with more
+  than 10 members. Email info@vellwyn.com with what the server is for and roughly how many people use it. Community
+  keys last 6 months by default; ask again for a new one before it ends.
+
+When a key expires, nobody new can join past 10 members until you add a new key. Existing accounts keep working.
+
+**Activation.** A Business or Community key is activated once on the server that uses it: the server sends the key, a
+random installation ID and its version to `app.vellwyn.com`, and gets an activation back. Nothing else leaves your
+server, and there are no later check-ins. A key is active on one server at a time.
+
+- **Moving a key:** press Deactivate in Settings > License on the old server, then add the key on the new one. If the
+  old server is gone, email info@vellwyn.com to reset it.
+- **No internet on the server:** open "Activate without internet" in Settings > License, email the request code to
+  info@vellwyn.com, and paste the activation code you get back.
+- **Backups:** restoring a backup of the database keeps the activation. A fresh database is a new installation and
+  needs activating (deactivate the old one first, or ask for a reset).
+- **Outbound access:** activation needs HTTPS to `app.vellwyn.com` once. If it fails, the key stays saved and
+  Settings > License offers Try again.
+
+Supporter keys never need activation and never contact us.
+
+To see the key, the activation and the member limit from the command line:
+
+```sh
+docker compose exec vellwyn vellwyn-server license-status
+```
 
 ## License
 
