@@ -28,6 +28,7 @@ Settings go in `.env` next to `docker-compose.yml` (Docker Compose reads it auto
 | `TRUST_PROXY`                  | `false`                 | Set to `true` when one reverse proxy sits in front (see below).                                                                                                                 |
 | `SMTP_URL`, `SMTP_FROM`        | unset                   | Optional email: invites, password reset, verification. See [Email](#email-optional).                                                                                            |
 | `GOOGLE_CLIENT_ID`, `_SECRET`  | unset                   | Optional Sign in with Google with your own OAuth client; set both or neither. See [Sign in with Google](#sign-in-with-google-optional).                                         |
+| `AI_PROTOCOL`, `AI_BASE_URL`, `AI_API_KEY`, `AI_MODEL` | unset | Optional AI for everyone on the server. See [AI and agents](#ai-and-agents-optional). |
 | `LICENSE_KEY`                  | unset                   | Optional Business or Community license key (more than 10 members). Can also be pasted in Settings > License; this variable wins. An invalid key never stops the server.         |
 | `POSTGRES_PASSWORD`            | `vellwyn`               | Password of the bundled database. The database is not published outside the compose network. Change it before the first start (letters and digits only).                        |
 | `VELLWYN_BIND`, `VELLWYN_PORT` | `127.0.0.1`, `3000`     | Where the app's port is published. Loopback by default, so only a reverse proxy on the same machine reaches it; use `0.0.0.0` to expose it directly.                            |
@@ -180,6 +181,36 @@ The server logs `google sign-in: on` at startup. Rules:
   Otherwise members sign in with their password and choose **Settings > Account > Connect Google**, which also works
   for a Google account with another email.
 - Vellwyn keeps only the Google account's ID and email address: no profile picture and no Google tokens.
+
+## AI and agents (optional)
+
+**AI in the app** (Ask AI in the editor, the workspace chat) works in two ways:
+
+- **Your server's AI, for everyone:** set a provider in `.env` and restart with `docker compose up -d`.
+  `AI_PROTOCOL` is `openai-compatible` (OpenAI, OpenRouter, Ollama, most gateways) or `anthropic`; `AI_BASE_URL` and
+  `AI_MODEL` are required with it, `AI_API_KEY` only when the provider needs one. A wrong combination stops the server
+  at startup with a message. The key stays on the server: the apps never see it.
+
+  ```sh
+  AI_PROTOCOL=openai-compatible
+  AI_BASE_URL=https://api.openai.com/v1
+  AI_API_KEY=sk-...
+  AI_MODEL=gpt-4.1-mini
+  ```
+
+  For a model on the same machine (Ollama), the container cannot reach `localhost` on the host: use the host's address,
+  or `http://host.docker.internal:11434/v1` with `extra_hosts: ["host.docker.internal:host-gateway"]` under the
+  `vellwyn` service.
+- **Each person's own key:** without server AI, anyone can add their own provider or a local model in
+  **Settings > AI**. Those requests go from their device straight to the provider, not through your server.
+
+**Agents and scripts:** each member can create API tokens for one workspace in **Settings > API tokens** (read only, or
+read and write). With a token:
+
+- the `vellwyn` command-line tool: `npm i -g @vellwyn/cli`, then
+  `vellwyn auth login --url https://notes.example.com --token rn_...`;
+- MCP clients (Claude Desktop, Claude Code, Cursor, ...) over HTTP at `https://notes.example.com/api/v1/mcp` with the header
+  `Authorization: Bearer rn_...`, or through the CLI with `vellwyn mcp`.
 
 ## Forgot a password
 

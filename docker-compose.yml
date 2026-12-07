@@ -22,6 +22,11 @@ services:
       # Empty = off.
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      # Optional AI for everyone on the server (see "AI and agents" in the README). Empty AI_PROTOCOL = off.
+      AI_PROTOCOL: ${AI_PROTOCOL:-}
+      AI_BASE_URL: ${AI_BASE_URL:-}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-}
       # Optional Business or Community license key (more than 10 members). Empty = none; a key pasted in Settings > License works too.
       LICENSE_KEY: ${LICENSE_KEY:-}
     volumes:
