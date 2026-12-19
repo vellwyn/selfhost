@@ -264,6 +264,9 @@ server, and there are no later check-ins. A key is active on one server at a tim
 
 Supporter keys never need activation and never contact us.
 
+Want to support Vellwyn? Open Settings > Support us to get a Supporter license: it adds a Supporter badge and a
+thank-you, and changes nothing else.
+
 To see the key, the activation and the member limit from the command line:
 
 ```sh
