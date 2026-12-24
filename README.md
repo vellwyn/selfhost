@@ -29,6 +29,9 @@ Settings go in `.env` next to `docker-compose.yml` (Docker Compose reads it auto
 | `SMTP_URL`, `SMTP_FROM`                                | unset                   | Optional email: invites, password reset, verification. See [Email](#email-optional).                                                                                            |
 | `GOOGLE_CLIENT_ID`, `_SECRET`                          | unset                   | Optional Sign in with Google with your own OAuth client; set both or neither. See [Sign in with Google](#sign-in-with-google-optional).                                         |
 | `AI_PROTOCOL`, `AI_BASE_URL`, `AI_API_KEY`, `AI_MODEL` | unset                   | Optional AI for everyone on the server. See [AI and agents](#ai-and-agents-optional).                                                                                           |
+| `AI_LINK_DRAFTS`, `YOUTUBE_TRANSCRIPTS`                | on                      | AI drafts of shared links (needs server AI) and YouTube transcripts in them; `false` turns one off. See [AI and agents](#ai-and-agents-optional).                               |
+| `PLUGIN_DIRECTORY`                                     | `on`                    | Whether the apps fetch Vellwyn's signed plugin directory. See [Plugins](#plugins).                                                                                              |
+| `PLUGIN_DEV_MODE`                                      | `off`                   | Lets people run unsigned plugins from a folder. See [Plugins](#plugins).                                                                                                        |
 | `LICENSE_KEY`                                          | unset                   | Optional Business or Community license key (more than 10 members). Can also be pasted in Settings > License; this variable wins. An invalid key never stops the server.         |
 | `POSTGRES_PASSWORD`                                    | `vellwyn`               | Password of the bundled database. The database is not published outside the compose network. Change it before the first start (letters and digits only).                        |
 | `VELLWYN_BIND`, `VELLWYN_PORT`                         | `127.0.0.1`, `3000`     | Where the app's port is published. Loopback by default, so only a reverse proxy on the same machine reaches it; use `0.0.0.0` to expose it directly.                            |
@@ -201,6 +204,10 @@ The server logs `google sign-in: on` at startup. Rules:
   For a model on the same machine (Ollama), the container cannot reach `localhost` on the host: use the host's address,
   or `http://host.docker.internal:11434/v1` with `extra_hosts: ["host.docker.internal:host-gateway"]` under the
   `vellwyn` service.
+  With server AI set up, a shared link can also get an AI draft: a short summary added to the page. The server reads
+  the link and sends its text, your note on the page, your workspace's AI context, your folder names and a few page
+  titles to your provider. `AI_LINK_DRAFTS=false` turns drafts off. For YouTube links the draft uses the video's
+  transcript; `YOUTUBE_TRANSCRIPTS=false` uses the description only.
 - **Each person's own key:** without server AI, anyone can add their own provider or a local model in
   **Settings > AI**. Those requests go from their device straight to the provider, not through your server.
 
@@ -211,6 +218,20 @@ read and write). With a token:
   `vellwyn auth login --url https://notes.example.com --token rn_...`;
 - MCP clients (Claude Desktop, Claude Code, Cursor, ...) over HTTP at `https://notes.example.com/api/v1/mcp` with the header
   `Authorization: Bearer rn_...`, or through the CLI with `vellwyn mcp`.
+
+## Plugins
+
+Plugins aren't ready yet: this version hides Settings > Plugins and runs only the built-in Chart and Countdown blocks. A
+later version turns them on. The rest of this section applies from then.
+
+Workspace owners and admins add plugins in Settings > Plugins. The plugins come from a directory that Vellwyn signs and
+serves from `artifacts.vellwyn.com`; people's browsers and apps fetch it directly, not your server. A plugin runs in a
+sandbox and only gets what was allowed when it was added.
+
+- `PLUGIN_DIRECTORY=off` turns the directory off: nothing is fetched, and only the built-in plugins run.
+- `PLUGIN_DEV_MODE=on` is for people writing plugins. It lets anyone who can use this server load a plugin folder on
+  their own device. That code is **not signed or checked by anyone**, and it runs on the workspaces that person can
+  open. It stays on that device and is never shared with other members. Leave it off unless you need it.
 
 ## Forgot a password
 
@@ -241,8 +262,8 @@ keep working.
 
 More members need a license key, pasted in Settings > License or set as `LICENSE_KEY`:
 
-- **Business key:** for companies and other commercial use, up to the number of members in the key. Prices are coming
-  soon.
+- **Business key:** for companies and other commercial use, up to the number of members in the key. Email
+  info@vellwyn.com for a quote.
 - **Community key:** free, for personal and non-commercial servers (families, clubs, schools, non-profits) with more
   than 10 members. Email info@vellwyn.com with what the server is for and roughly how many people use it. Community
   keys last 6 months by default; ask again for a new one before it ends.

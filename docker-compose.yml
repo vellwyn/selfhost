@@ -15,6 +15,9 @@ services:
       # Origins of the Vellwyn apps. Bare key: unset stays unset (the server's defaults), empty stays empty (no apps).
       APP_ORIGINS:
       TRUST_PROXY: ${TRUST_PROXY:-false}
+      # Plugins (see "Plugins" in the README). PLUGIN_DEV_MODE=on lets people run unsigned code; keep it off.
+      PLUGIN_DIRECTORY: ${PLUGIN_DIRECTORY:-on}
+      PLUGIN_DEV_MODE: ${PLUGIN_DEV_MODE:-off}
       # Optional email (see "Email" in the README). Empty = no email.
       SMTP_URL: ${SMTP_URL:-}
       SMTP_FROM: ${SMTP_FROM:-}
@@ -27,6 +30,9 @@ services:
       AI_BASE_URL: ${AI_BASE_URL:-}
       AI_API_KEY: ${AI_API_KEY:-}
       AI_MODEL: ${AI_MODEL:-}
+      # AI drafts of shared links (with server AI) and YouTube transcripts in them. Empty = on; false = off.
+      AI_LINK_DRAFTS: ${AI_LINK_DRAFTS:-}
+      YOUTUBE_TRANSCRIPTS: ${YOUTUBE_TRANSCRIPTS:-}
       # Optional Business or Community license key (more than 10 members). Empty = none; a key pasted in Settings > License works too.
       LICENSE_KEY: ${LICENSE_KEY:-}
     volumes:
