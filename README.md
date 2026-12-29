@@ -17,8 +17,8 @@ devices and sync through your own server. More about the app: [vellwyn.com](http
 - **AI and agents (optional):** use your own AI provider, and connect agents over MCP, the CLI or the API.
 - **Import:** bring your notes from Notion, Obsidian, AFFiNE, Markdown or CSV, and export them again anytime.
 - **Everywhere:** the web, Mac, Windows and Linux apps, and your phone's browser.
-- **Plugins:** Chart and Countdown blocks are built in. A plugin store is coming in a later version; you can already
-  make and preview your own with [vellwyn/plugins](https://github.com/vellwyn/plugins). See [Plugins](#plugins).
+- **Plugins:** add GitHub cards, Excalidraw drawings and more from the plugin store; Chart and Countdown blocks are
+  built in. Make your own with [vellwyn/plugins](https://github.com/vellwyn/plugins). See [Plugins](#plugins).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/vellwyn/selfhost/main/images/databases-dark.webp">
@@ -65,6 +65,7 @@ Settings go in `.env` next to `docker-compose.yml` (Docker Compose reads it auto
 | `GOOGLE_CLIENT_ID`, `_SECRET`                          | unset                   | Optional Sign in with Google with your own OAuth client; set both or neither. See [Sign in with Google](#sign-in-with-google-optional).                                         |
 | `AI_PROTOCOL`, `AI_BASE_URL`, `AI_API_KEY`, `AI_MODEL` | unset                   | Optional AI for everyone on the server. See [AI and agents](#ai-and-agents-optional).                                                                                           |
 | `AI_LINK_DRAFTS`, `YOUTUBE_TRANSCRIPTS`                | on                      | AI drafts of shared links (needs server AI) and YouTube transcripts in them; `false` turns one off. See [AI and agents](#ai-and-agents-optional).                               |
+| `PLUGINS`                                              | `on`                    | `off` hides Settings > Plugins and runs only the built-in Chart and Countdown blocks. See [Plugins](#plugins).                                                                  |
 | `PLUGIN_DIRECTORY`                                     | `on`                    | Whether the apps fetch Vellwyn's signed plugin directory. See [Plugins](#plugins).                                                                                              |
 | `PLUGIN_DEV_MODE`                                      | `off`                   | Lets people run unsigned plugins from a folder. See [Plugins](#plugins).                                                                                                        |
 | `LICENSE_KEY`                                          | unset                   | Optional Business or Community license key (more than 10 members). Can also be pasted in Settings > License; this variable wins. An invalid key never stops the server.         |
@@ -256,13 +257,12 @@ read and write). With a token:
 
 ## Plugins
 
-Plugins aren't ready yet: this version hides Settings > Plugins and runs only the built-in Chart and Countdown blocks. A
-later version turns them on. The rest of this section applies from then.
-
 Workspace owners and admins add plugins in Settings > Plugins. The plugins come from a directory that Vellwyn signs and
 serves from `artifacts.vellwyn.com`; people's browsers and apps fetch it directly, not your server. A plugin runs in a
 sandbox and only gets what was allowed when it was added.
 
+- `PLUGINS=off` hides Settings > Plugins. Installed plugins stop running, and only the built-in Chart and Countdown
+  blocks work.
 - `PLUGIN_DIRECTORY=off` turns the directory off: nothing is fetched, and only the built-in plugins run.
 - `PLUGIN_DEV_MODE=on` is for people writing plugins. It lets anyone who can use this server load a plugin folder on
   their own device. That code is **not signed or checked by anyone**, and it runs on the workspaces that person can

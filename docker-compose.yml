@@ -16,6 +16,7 @@ services:
       APP_ORIGINS:
       TRUST_PROXY: ${TRUST_PROXY:-false}
       # Plugins (see "Plugins" in the README). PLUGIN_DEV_MODE=on lets people run unsigned code; keep it off.
+      PLUGINS: ${PLUGINS:-on}
       PLUGIN_DIRECTORY: ${PLUGIN_DIRECTORY:-on}
       PLUGIN_DEV_MODE: ${PLUGIN_DEV_MODE:-off}
       # Optional email (see "Email" in the README). Empty = no email.
