@@ -1,7 +1,42 @@
 # Vellwyn: self-hosting
 
-Vellwyn is a self-hosted, local-first note app. This kit runs the published Docker image next to PostgreSQL with
-pgvector.
+Vellwyn is a self-hosted, local-first note app: an alternative to Notion, Obsidian and AFFiNE. Your notes live on your
+devices and sync through your own server. More about the app: [vellwyn.com](https://vellwyn.com).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/vellwyn/selfhost/main/images/pages-dark.webp">
+  <img alt="A page in Vellwyn, with folders and pages in the sidebar" src="https://raw.githubusercontent.com/vellwyn/selfhost/main/images/pages-light.webp" width="100%">
+</picture>
+
+**What you get**
+
+- **Pages and databases:** a block editor, and databases as tables and boards. Every row is a page.
+- **Canvas:** notes, shapes, drawings and diagrams on an endless board.
+- **Graph and backlinks:** see how your notes connect.
+- **Works offline:** pages open from your device, and changes merge when you are back online.
+- **AI and agents (optional):** use your own AI provider, and connect agents over MCP, the CLI or the API.
+- **Import:** bring your notes from Notion, Obsidian, AFFiNE, Markdown or CSV, and export them again anytime.
+- **Everywhere:** the web, Mac, Windows and Linux apps, and your phone's browser.
+- **Plugins:** Chart and Countdown blocks are built in. A plugin store is coming in a later version; you can already
+  make and preview your own with [vellwyn/plugins](https://github.com/vellwyn/plugins). See [Plugins](#plugins).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/vellwyn/selfhost/main/images/databases-dark.webp">
+  <img alt="A database in Vellwyn shown as a table, with status, owner and due date" src="https://raw.githubusercontent.com/vellwyn/selfhost/main/images/databases-light.webp" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/vellwyn/selfhost/main/images/canvas-dark.webp">
+  <img alt="A canvas in Vellwyn with connected shapes, a diagram and a note" src="https://raw.githubusercontent.com/vellwyn/selfhost/main/images/canvas-light.webp" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/vellwyn/selfhost/main/images/graph-dark.webp">
+  <img alt="The graph view in Vellwyn, showing how pages link to each other" src="https://raw.githubusercontent.com/vellwyn/selfhost/main/images/graph-light.webp" width="100%">
+</picture>
+
+This kit runs the published Docker image next to PostgreSQL with pgvector. It is free for up to 10 members; see
+[Members and license keys](#members-and-license-keys).
 
 ## Quick start
 
