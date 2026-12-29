@@ -10,7 +10,7 @@ devices and sync through your own server. More about the app: [vellwyn.com](http
 
 **What you get**
 
-- **Pages and databases:** a block editor, and databases as tables and boards. Every row is a page.
+- **Pages and databases:** a block editor, and databases as tables, boards, lists and galleries. Every row is a page.
 - **Canvas:** notes, shapes, drawings and diagrams on an endless board.
 - **Graph and backlinks:** see how your notes connect.
 - **Works offline:** pages open from your device, and changes merge when you are back online.
