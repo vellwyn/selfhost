@@ -10,7 +10,8 @@ devices and sync through your own server. More about the app: [vellwyn.com](http
 
 **What you get**
 
-- **Pages and databases:** a block editor, and databases as tables, boards, lists and galleries. Every row is a page.
+- **Pages and databases:** a block editor, and databases as tables, boards, lists, galleries,
+  calendars, timelines and charts. Every row is a page.
 - **Canvas:** notes, shapes, drawings and diagrams on an endless board.
 - **Graph and backlinks:** see how your notes connect.
 - **Works offline:** pages open from your device, and changes merge when you are back online.
@@ -260,6 +261,9 @@ read and write). With a token:
 Workspace owners and admins add plugins in Settings > Plugins. The plugins come from a directory that Vellwyn signs and
 serves from `artifacts.vellwyn.com`; people's browsers and apps fetch it directly, not your server. A plugin runs in a
 sandbox and only gets what was allowed when it was added.
+
+A plugin's settings are stored with the workspace in your database, so they are in your database backup. A key someone
+gives Vellwyn for another service stays on that person's device and is never sent to your server.
 
 - `PLUGINS=off` hides Settings > Plugins. Installed plugins stop running, and only the built-in Chart and Countdown
   blocks work.
